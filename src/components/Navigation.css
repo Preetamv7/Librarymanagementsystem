@@ -1,0 +1,243 @@
+/* Navigation Styles */
+.nav-mobile-toggle {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1001;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+  color: var(--text-color);
+}
+
+.nav-mobile-toggle:hover {
+  background: var(--bg-hover);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.navigation {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--border-color);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.navigation--open {
+  transform: translateX(0);
+}
+
+/* Collapsed sidebar styles */
+.navigation--collapsed {
+  width: 64px;
+}
+
+.navigation--collapsed .navigation__header {
+  padding: 1rem 0.5rem;
+  justify-content: center;
+}
+
+.navigation--collapsed .navigation__logo span,
+.navigation--collapsed .navigation__link span,
+.navigation--collapsed .navigation__user-info,
+.navigation--collapsed .navigation__action-btn span {
+  display: none;
+}
+
+.navigation--collapsed .navigation__collapse-toggle {
+  position: absolute;
+  top: 1.5rem;
+  right: 0.5rem;
+}
+
+.navigation--collapsed .navigation__user {
+  margin-bottom: 0.5rem;
+}
+
+.navigation--collapsed .navigation__actions {
+  align-items: center;
+}
+
+.navigation--collapsed .navigation__action-btn {
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.navigation__collapse-toggle {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.navigation__collapse-toggle:hover {
+  background: var(--bg-hover);
+  color: var(--text-color);
+}
+
+.navigation__header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navigation__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.navigation__logo svg {
+  color: #3b82f6;
+}
+
+.navigation__menu {
+  flex: 1;
+  padding: 1rem 0;
+  list-style: none;
+  margin: 0;
+}
+
+.navigation__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-right: 3px solid transparent;
+}
+
+.navigation__link:hover {
+  background: var(--bg-hover);
+  color: var(--text-color);
+}
+
+.navigation__link--active {
+  background: #eff6ff;
+  color: #3b82f6;
+  border-right-color: #3b82f6;
+}
+
+.navigation__link span {
+  font-weight: 500;
+}
+
+.navigation__footer {
+  padding: 1rem;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+  margin-top: auto;
+}
+
+.navigation__user {
+  margin-bottom: 1rem;
+}
+
+.navigation__user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.navigation__user-name {
+  font-weight: 600;
+  color: #1f2937;
+  font-size: 0.875rem;
+}
+
+.navigation__user-role {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.navigation__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.navigation__action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.navigation__action-btn:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.navigation__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Desktop styles */
+@media (min-width: 768px) {
+  .nav-mobile-toggle {
+    display: none;
+  }
+  
+  .navigation {
+    transform: translateX(0);
+    position: fixed;
+    height: 100vh;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+  
+  .navigation--collapsed {
+    width: 64px;
+  }
+  
+  .navigation__overlay {
+    display: none;
+  }
+}
+
+/* Large desktop styles */
+@media (min-width: 1024px) {
+  .navigation {
+    width: 320px;
+  }
+  
+  .navigation--collapsed {
+    width: 64px;
+  }
+}

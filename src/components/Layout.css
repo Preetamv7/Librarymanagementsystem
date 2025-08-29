@@ -1,0 +1,45 @@
+/* Layout Styles */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-color, #f9fafb);
+}
+
+.layout__main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+/* Desktop styles */
+@media (min-width: 768px) {
+  .layout__main {
+    margin-left: 280px;
+    padding: 2rem 3rem;
+  }
+  
+  .layout__main--collapsed {
+    margin-left: 64px;
+  }
+}
+
+/* Large desktop styles */
+@media (min-width: 1024px) {
+  .layout__main {
+    margin-left: 320px;
+    padding: 3rem 4rem;
+  }
+  
+  .layout__main--collapsed {
+    margin-left: 64px;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .layout__main {
+    margin-left: 0;
+    padding: 5rem 1rem 2rem;
+  }
+}
